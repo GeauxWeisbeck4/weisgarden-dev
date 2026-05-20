@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { blogPosts, journalEntries } from '../data/content';
+
+const recentPosts = blogPosts.slice(0, 3);
+const featuredPosts = blogPosts.slice(0, 3);
+const recentJournal = journalEntries.slice(0, 6);
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout title="Digital Garden of Andrew Weisbeck">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-moss-900 via-garden-950/20 to-moss-900 border border-moss-800 p-8 sm:p-14 mb-14">
+    <div class="absolute inset-0 opacity-5 pointer-events-none select-none">
+      <span class="absolute top-6 right-8 text-8xl">🌿</span>
+      <span class="absolute bottom-6 left-8 text-7xl">🌱</span>
+      <span class="absolute top-1/2 right-1/4 text-5xl">🍃</span>
+    </div>
+    <div class="relative z-10 max-w-3xl">
+      <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-6">
+        <span class="w-2 h-2 bg-garden-500 rounded-full animate-pulse"></span>
+        Welcome to the Garden
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-moss-50 leading-tight mb-6">
+        A Digital Garden<br />
+        <span class="text-garden-400">of Ideas & Code</span>
+      </h1>
+      <p class="text-moss-300 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+        This is the living workspace of <strong class="text-moss-100">Andrew Weisbeck</strong> — developer, entrepreneur, and perpetual learner. Here, thoughts are planted, tended, and allowed to grow across blog posts, journal entries, notes, and more.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/about" class="px-6 py-3 bg-garden-600 hover:bg-garden-500 text-white font-semibold rounded-xl transition-colors text-sm">
+          About Me
+        </a>
+        <a href="/blog" class="px-6 py-3 bg-moss-800 hover:bg-moss-700 text-moss-100 font-semibold rounded-xl transition-colors border border-moss-700 text-sm">
+          Read the Blog
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Posts -->
+  <section class="mb-14">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-serif text-2xl font-bold text-moss-100">
+        <span class="text-garden-500">✦</span> Featured Writing
+      </h2>
+      <a href="/blog" class="text-garden-400 hover:text-garden-300 text-sm font-medium transition-colors">View all →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featuredPosts.map(post => (
+        <article class="group rounded-xl bg-moss-900/50 border border-moss-800 hover:border-garden-700 p-5 transition-all duration-200 hover:bg-moss-900/80 flex flex-col">
+          <div class="flex items-center gap-2 mb-3 flex-wrap">
+            {post.tags.slice(0, 2).map(tag => (
+              <span class="text-xs px-2 py-0.5 rounded-full bg-garden-900/40 text-garden-400 border border-garden-800/40">#{tag}</span>
+            ))}
+            <span class="text-xs text-moss-600 ml-auto">{post.readTime}</span>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-moss-100 group-hover:text-garden-300 transition-colors mb-2 leading-snug flex-1">
+            <a href={`/blog/${post.slug}`}>{post.title}</a>
+          </h3>
+          <p class="text-moss-400 text-sm leading-relaxed mb-4 line-clamp-3">{post.excerpt}</p>
+          <div class="flex items-center justify-between mt-auto pt-3 border-t border-moss-800">
+            <time class="text-moss-600 text-xs">{formatDate(post.date)}</time>
+            <a href={`/blog/${post.slug}`} class="text-garden-400 hover:text-garden-300 text-xs font-medium transition-colors">Read more →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Recent Journal Entries -->
+  <section class="mb-14">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-serif text-2xl font-bold text-moss-100">
+        <span class="text-garden-500">📓</span> Recent Journal
+      </h2>
+      <a href="/journal" class="text-garden-400 hover:text-garden-300 text-sm font-medium transition-colors">All entries →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {recentJournal.map(entry => (
+        <article class="group rounded-xl bg-moss-900/40 border border-moss-800 hover:border-garden-800 p-5 transition-all duration-200 flex flex-col">
+          <time class="text-moss-600 text-xs mb-2 block">{formatDate(entry.date)}</time>
+          <h3 class="font-semibold text-moss-200 group-hover:text-garden-300 transition-colors mb-2 text-sm leading-snug flex-1">
+            <a href={`/journal/${entry.slug}`}>{entry.title}</a>
+          </h3>
+          <p class="text-moss-500 text-xs leading-relaxed line-clamp-3">
+            {entry.excerpt.slice(0, 200)}{entry.excerpt.length > 200 ? '...' : ''}
+          </p>
+          <a href={`/journal/${entry.slug}`} class="text-garden-500 hover:text-garden-400 text-xs mt-3 transition-colors">Read entry →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Garden Stats -->
+  <section class="mb-14">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {[
+        { label: 'Blog Posts', value: blogPosts.length, icon: '✍️' },
+        { label: 'Journal Entries', value: journalEntries.length, icon: '📓' },
+        { label: 'Notes', value: '40+', icon: '📝' },
+        { label: 'Projects', value: '12+', icon: '🚀' },
+      ].map(stat => (
+        <div class="rounded-xl bg-moss-900/40 border border-moss-800 p-5 text-center">
+          <div class="text-3xl mb-2">{stat.icon}</div>
+          <div class="text-2xl font-bold text-garden-400 font-mono">{stat.value}</div>
+          <div class="text-xs text-moss-500 mt-1">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <NewsletterSignup />
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allTags, blogPosts } from '../../data/content';
+
+// Count posts per tag
+const tagCounts: Record<string, number> = {};
+blogPosts.forEach(post => {
+  post.tags.forEach(tag => {
+    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+  });
+});
+
+const sortedTags = allTags.sort((a, b) => (tagCounts[b] || 0) - (tagCounts[a] || 0));
+---
+
+<BaseLayout title="Tags — Digital Garden of Andrew Weisbeck">
+  <div class="mb-10">
+    <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+      🏷️ Tags
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-3">Tags</h1>
+    <p class="text-moss-400 text-lg">Browse content by topic.</p>
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    {sortedTags.map(tag => {
+      const count = tagCounts[tag] || 0;
+      const size = count >= 3 ? 'text-base px-4 py-2' : count >= 2 ? 'text-sm px-3 py-1.5' : 'text-xs px-3 py-1.5';
+      return (
+        <a
+          href={`/tags/${tag}`}
+          class={`${size} rounded-xl bg-moss-900/60 border border-moss-800 hover:border-garden-700 text-moss-300 hover:text-garden-400 transition-all duration-150 flex items-center gap-1.5`}
+        >
+          <span class="text-moss-600">#</span>{tag}
+          {count > 0 && <span class="text-xs text-moss-600 ml-1">({count})</span>}
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { journalEntries } from '../../data/content';
+
+export function getStaticPaths() {
+  return journalEntries.map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+}
+---
+
+<BaseLayout title={`${entry.title} — Journal`}>
+  <article class="max-w-3xl">
+    <header class="mb-10">
+      <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+        📓 Journal Entry
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-moss-50 leading-tight mb-4">{entry.title}</h1>
+      <time class="text-moss-500 text-sm">{formatDate(entry.date)}</time>
+    </header>
+
+    <div class="prose max-w-none">
+      <p class="text-moss-300 text-lg leading-relaxed mb-6">{entry.excerpt}</p>
+      <p class="text-moss-400 leading-relaxed mb-6">
+        This journal entry continues beyond the preview. In a full implementation, journal entries would be stored as Markdown files and rendered with Astro's content collections. Each entry can contain reflections, code snippets, links, and images.
+      </p>
+      <p class="text-moss-400 leading-relaxed mb-6">
+        The journal is a place for processing thoughts in progress — less polished than blog posts, more personal than notes. It's a record of the journey, not just the destination.
+      </p>
+      <blockquote>
+        "The secret of getting ahead is getting started." — Mark Twain
+      </blockquote>
+      <p class="text-moss-400 leading-relaxed">
+        Tomorrow I'll continue working on this. The process of writing these entries has already clarified several things I was confused about at the start of the week.
+      </p>
+    </div>
+
+    <footer class="mt-12 pt-8 border-t border-moss-800">
+      <a href="/journal" class="text-garden-400 hover:text-garden-300 text-sm font-medium transition-colors">← Back to Journal</a>
+    </footer>
+  </article>
+</BaseLayout>

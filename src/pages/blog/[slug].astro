@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogPosts } from '../../data/content';
+
+export function getStaticPaths() {
+  return blogPosts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout title={`${post.title} — Blog`} description={post.excerpt}>
+  <article class="max-w-3xl">
+    <header class="mb-10">
+      <div class="flex flex-wrap gap-2 mb-4">
+        {post.tags.map((tag: string) => (
+          <a href={`/tags/${tag}`} class="text-xs px-2 py-0.5 rounded-full bg-garden-900/40 text-garden-400 border border-garden-900 hover:border-garden-700 transition-colors">
+            #{tag}
+          </a>
+        ))}
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-moss-50 leading-tight mb-4">{post.title}</h1>
+      <div class="flex items-center gap-4 text-moss-500 text-sm">
+        <time>{formatDate(post.date)}</time>
+        <span>·</span>
+        <span>{post.readTime} read</span>
+        <span>·</span>
+        <span>{post.categories.join(', ')}</span>
+      </div>
+    </header>
+
+    <div class="prose prose-lg max-w-none">
+      <p class="text-moss-300 text-lg leading-relaxed mb-6">{post.excerpt}</p>
+      <p class="text-moss-400 leading-relaxed mb-6">
+        This is a sample blog post page. In a full implementation, the post content would be loaded from Markdown or MDX files using Astro's content collections. The structure shown here demonstrates the layout, typography, and reading experience.
+      </p>
+      <h2>Key Concepts</h2>
+      <p class="text-moss-400 leading-relaxed">
+        The full article content would appear here, rendered from Markdown with support for code blocks, images, tables, and other rich content. Astro's content collections make it easy to manage and render Markdown-based content with full type safety.
+      </p>
+      <pre><code>// Example code block
+const garden = new DigitalGarden({'{'}
+  author: 'Andrew Weisbeck',
+  framework: 'Astro',
+  theme: 'evergreen',
+{'}'});</code></pre>
+      <p class="text-moss-400 leading-relaxed">
+        Continue reading to explore more about this topic in depth. The garden grows through consistent tending — each post building on the ones before it.
+      </p>
+    </div>
+
+    <footer class="mt-12 pt-8 border-t border-moss-800">
+      <div class="flex items-center justify-between">
+        <a href="/blog" class="text-garden-400 hover:text-garden-300 text-sm font-medium transition-colors">← Back to Blog</a>
+        <div class="flex gap-2">
+          {post.categories.map((cat: string) => (
+            <a href={`/categories/${cat.toLowerCase().replace(/\s+/g, '-')}`} class="text-xs text-moss-500 hover:text-garden-400 transition-colors">{cat}</a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>

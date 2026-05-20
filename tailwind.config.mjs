@@ -1,0 +1,55 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  theme: {
+    extend: {
+      colors: {
+        garden: {
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
+          700: '#15803d',
+          800: '#166534',
+          900: '#14532d',
+          950: '#052e16',
+        },
+        moss: {
+          50: '#f7f8f3',
+          100: '#eef0e3',
+          200: '#dde1c8',
+          300: '#c4cda4',
+          400: '#a8b67e',
+          500: '#8d9d5e',
+          600: '#6f7d47',
+          700: '#576139',
+          800: '#474f30',
+          900: '#3c4329',
+          950: '#1f2414',
+        },
+        earth: {
+          50: '#faf7f2',
+          100: '#f3ede1',
+          200: '#e5d8c0',
+          300: '#d4be97',
+          400: '#c09f6c',
+          500: '#b08850',
+          600: '#9a7244',
+          700: '#7f5c3a',
+          800: '#694c34',
+          900: '#57402d',
+          950: '#2e2017',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Merriweather', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+      },
+    },
+  },
+  plugins: [],
+};

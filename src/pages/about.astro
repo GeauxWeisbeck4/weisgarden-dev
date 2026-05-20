@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+
+const skills = [
+  { name: 'JavaScript', level: 92, color: 'bg-yellow-400', icon: '🟨' },
+  { name: 'TypeScript', level: 88, color: 'bg-blue-400', icon: '🔷' },
+  { name: 'React', level: 85, color: 'bg-cyan-400', icon: '⚛️' },
+  { name: 'Node.js', level: 83, color: 'bg-green-500', icon: '🟢' },
+  { name: 'Astro', level: 80, color: 'bg-orange-400', icon: '🚀' },
+  { name: 'TailwindCSS', level: 90, color: 'bg-teal-400', icon: '🎨' },
+  { name: 'Python', level: 75, color: 'bg-blue-500', icon: '🐍' },
+  { name: 'Rust', level: 55, color: 'bg-orange-600', icon: '🦀' },
+  { name: 'Go', level: 60, color: 'bg-sky-400', icon: '🐹' },
+  { name: 'PostgreSQL', level: 78, color: 'bg-indigo-400', icon: '🐘' },
+  { name: 'GraphQL', level: 70, color: 'bg-pink-500', icon: '◈' },
+  { name: 'Docker', level: 68, color: 'bg-blue-600', icon: '🐋' },
+];
+
+const timeline = [
+  {
+    year: '2024',
+    title: 'Full Stack Developer & Digital Garden Creator',
+    description: 'Building personal projects, open source contributions, and establishing an online presence through blogging and community engagement.',
+    type: 'current',
+  },
+  {
+    year: '2023',
+    title: 'Indie Hacker & SaaS Founder',
+    description: 'Launched multiple SaaS products and developer tools. Grew a following on Dev.to and Hashnode writing about web development and entrepreneurship.',
+    type: 'milestone',
+  },
+  {
+    year: '2022',
+    title: 'Senior Full Stack Developer',
+    description: 'Led full-stack development efforts using React, Node.js, and PostgreSQL. Mentored junior developers and established coding standards.',
+    type: 'work',
+  },
+  {
+    year: '2021',
+    title: 'Open Source Contributions Begin',
+    description: 'Started contributing to open source projects. Published first npm packages. Began building in public on GitHub.',
+    type: 'milestone',
+  },
+  {
+    year: '2020',
+    title: 'Full Stack Developer',
+    description: 'Transitioned to full-stack development. Built REST APIs with Node.js, frontend applications with React, and deployed on AWS.',
+    type: 'work',
+  },
+  {
+    year: '2019',
+    title: 'Frontend Developer',
+    description: 'Focused on React ecosystem — hooks, context API, and modern JavaScript. Built accessible, performant user interfaces.',
+    type: 'work',
+  },
+  {
+    year: '2018',
+    title: 'Started Programming Journey',
+    description: 'Self-taught programming beginning with HTML, CSS, and JavaScript. Completed multiple bootcamps and online courses.',
+    type: 'start',
+  },
+];
+
+const positions = [
+  {
+    title: 'Full Stack Developer & Entrepreneur',
+    company: 'GeauxWeisbeck4 Ventures',
+    period: '2023 – Present',
+    description: 'Building and shipping web products as an indie developer.',
+    duties: [
+      'Design and develop full-stack web applications using Astro, React, Node.js, and PostgreSQL',
+      'Create and maintain open source developer tools and libraries on GitHub',
+      'Write technical content for Dev.to, Hashnode, and Medium — 50,000+ cumulative reads',
+      'Build SaaS products from concept to launch including product strategy and marketing',
+      'Consult on web architecture and performance optimization for small businesses',
+    ],
+  },
+  {
+    title: 'Senior Full Stack Developer',
+    company: 'Tech Startup (Remote)',
+    period: '2022 – 2023',
+    description: 'Led development on a B2B analytics platform serving 200+ enterprise clients.',
+    duties: [
+      'Architected and built a real-time analytics dashboard with React and D3.js',
+      'Designed RESTful and GraphQL APIs serving 10M+ daily requests',
+      'Implemented CI/CD pipelines with GitHub Actions, reducing deployment time by 60%',
+      'Mentored team of 4 junior developers through code reviews and pair programming',
+      'Migrated legacy jQuery codebase to React, improving performance by 40%',
+    ],
+  },
+  {
+    title: 'Full Stack Developer',
+    company: 'Digital Agency (Hybrid)',
+    period: '2020 – 2022',
+    description: 'Built custom web applications and e-commerce solutions for diverse clients.',
+    duties: [
+      'Delivered 15+ client projects including e-commerce platforms and CMS solutions',
+      'Built Node.js microservices and integrated third-party APIs (Stripe, Twilio, etc.)',
+      'Implemented responsive, accessible frontends following WCAG 2.1 guidelines',
+      'Optimized database queries reducing page load times from 3s to under 800ms',
+      'Collaborated with designers in Figma to translate mockups into production-ready code',
+    ],
+  },
+];
+
+const brands = [
+  { name: 'Tar Heel Dev Studio', url: 'https://tarheeldev.studio', description: 'Web development studio for startups' },
+  { name: 'Andrew Weisbeck Portfolio', url: 'https://andrewweisbeck.com', description: 'Personal portfolio & freelance hub' },
+  { name: 'Digital Garden', url: '/', description: 'This site — ideas and writing' },
+];
+---
+
+<BaseLayout title="About — Digital Garden of Andrew Weisbeck">
+  <!-- Hero -->
+  <div class="mb-12">
+    <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+      👤 About Me
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-6">Hi, I'm Andrew Weisbeck</h1>
+    <div class="prose max-w-none">
+      <p class="text-moss-300 text-lg leading-relaxed mb-4">
+        I'm a full-stack developer and entrepreneur based in North Carolina, known online as <strong class="text-moss-100">GeauxWeisbeck4</strong>. I build web applications, developer tools, and SaaS products — and I write about everything I learn along the way. My technical roots are in JavaScript and TypeScript, but I've been venturing deeper into Rust and Go as I explore systems programming.
+      </p>
+      <p class="text-moss-400 leading-relaxed">
+        This digital garden is my public notebook: a place where half-formed ideas sit next to polished articles, where notes from last week link to essays from months ago, and where everything is allowed to evolve. I believe knowledge grows better when shared openly. Beyond code, I care deeply about building products that solve real problems for real people — which is why entrepreneurship is just as much a part of my identity as engineering.
+      </p>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-6">
+      <span class="text-garden-500">⚡</span> Technical Skills
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {skills.map(skill => (
+        <div class="flex items-center gap-4 bg-moss-900/40 rounded-xl border border-moss-800 p-4">
+          <span class="text-2xl w-8 text-center shrink-0">{skill.icon}</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-sm font-medium text-moss-200">{skill.name}</span>
+              <span class="text-xs font-mono text-garden-400">{skill.level}%</span>
+            </div>
+            <div class="h-2 bg-moss-800 rounded-full overflow-hidden">
+              <div
+                class={`h-full ${skill.color} rounded-full transition-all duration-1000`}
+                x-data={`{ width: 0 }`}
+                x-init={`setTimeout(() => width = ${skill.level}, 300)`}
+                :style={`'width: ' + width + '%'`}
+                style={`width: ${skill.level}%`}
+              ></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-8">
+      <span class="text-garden-500">📅</span> Career Timeline
+    </h2>
+    <div class="relative">
+      <div class="absolute left-6 top-0 bottom-0 w-px bg-moss-800"></div>
+      <div class="space-y-6">
+        {timeline.map(item => (
+          <div class="relative flex gap-4 pl-14">
+            <div class={`absolute left-4 w-4 h-4 rounded-full border-2 top-1 shrink-0 ${
+              item.type === 'current' ? 'bg-garden-500 border-garden-400 animate-pulse' :
+              item.type === 'milestone' ? 'bg-earth-500 border-earth-400' :
+              item.type === 'start' ? 'bg-moss-500 border-moss-400' :
+              'bg-moss-700 border-moss-600'
+            } -translate-x-1/2 left-6`}></div>
+            <div class="flex-1 bg-moss-900/40 border border-moss-800 rounded-xl p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-garden-400 font-mono text-sm font-bold">{item.year}</span>
+                {item.type === 'current' && <span class="text-xs bg-garden-900/60 text-garden-400 border border-garden-800 px-2 py-0.5 rounded-full">Current</span>}
+              </div>
+              <h3 class="font-semibold text-moss-100 mb-1">{item.title}</h3>
+              <p class="text-moss-500 text-sm leading-relaxed">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-6">
+      <span class="text-garden-500">💼</span> Recent Experience
+    </h2>
+    <div class="space-y-6">
+      {positions.map(pos => (
+        <div class="bg-moss-900/40 border border-moss-800 rounded-xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-moss-100 text-lg">{pos.title}</h3>
+              <p class="text-garden-400 font-medium text-sm">{pos.company}</p>
+            </div>
+            <span class="text-xs text-moss-500 bg-moss-800 px-3 py-1 rounded-full whitespace-nowrap shrink-0">{pos.period}</span>
+          </div>
+          <p class="text-moss-400 text-sm mb-4 italic">{pos.description}</p>
+          <ul class="space-y-2">
+            {pos.duties.map(duty => (
+              <li class="flex gap-2.5 text-sm text-moss-400">
+                <span class="text-garden-600 mt-0.5 shrink-0">▸</span>
+                {duty}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-6">
+      <span class="text-garden-500">🏷️</span> My Brands & Projects
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {brands.map(brand => (
+        <a
+          href={brand.url}
+          target={brand.url.startsWith('http') ? '_blank' : undefined}
+          rel={brand.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          class="group bg-moss-900/40 border border-moss-800 hover:border-garden-700 rounded-xl p-5 transition-all duration-200"
+        >
+          <h3 class="font-semibold text-moss-100 group-hover:text-garden-300 transition-colors mb-1.5">{brand.name}</h3>
+          <p class="text-moss-500 text-sm">{brand.description}</p>
+          <span class="text-garden-500 text-xs mt-3 block group-hover:text-garden-400 transition-colors">Visit →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <NewsletterSignup />
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-moss-800 mt-16 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h3 class="text-garden-400 font-semibold mb-3 text-sm uppercase tracking-wide">Digital Garden</h3>
+        <p class="text-moss-500 text-sm leading-relaxed">A living collection of thoughts, notes, and projects — tended by Andrew Weisbeck.</p>
+      </div>
+      <div>
+        <h3 class="text-garden-400 font-semibold mb-3 text-sm uppercase tracking-wide">Quick Links</h3>
+        <ul class="space-y-1.5">
+          {[
+            { href: '/about', label: 'About' },
+            { href: '/blog', label: 'Blog' },
+            { href: '/journal', label: 'Journal' },
+            { href: '/notes', label: 'Notes' },
+            { href: '/support', label: 'Support' },
+          ].map(link => (
+            <li>
+              <a href={link.href} class="text-moss-400 hover:text-garden-400 text-sm transition-colors">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-garden-400 font-semibold mb-3 text-sm uppercase tracking-wide">Contact</h3>
+        <ul class="space-y-1.5 text-sm text-moss-400">
+          <li><a href="mailto:andrew.weisbeck@gmail.com" class="hover:text-garden-400 transition-colors">andrew.weisbeck@gmail.com</a></li>
+          <li><a href="https://andrewweisbeck.com" target="_blank" rel="noopener noreferrer" class="hover:text-garden-400 transition-colors">andrewweisbeck.com</a></li>
+          <li><a href="https://github.com/GeauxWeisbeck4" target="_blank" rel="noopener noreferrer" class="hover:text-garden-400 transition-colors">github.com/GeauxWeisbeck4</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-moss-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-moss-600 text-xs">&copy; {year} Andrew Weisbeck · All rights reserved</p>
+      <p class="text-moss-700 text-xs">Built with <span class="text-garden-600">Astro</span> · Styled with <span class="text-garden-600">Tailwind</span> · Hosted on <span class="text-garden-600">Netlify</span></p>
+    </div>
+  </div>
+</footer>

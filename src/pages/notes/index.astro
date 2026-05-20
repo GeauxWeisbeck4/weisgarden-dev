@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { notesCategories } from '../../data/content';
+
+const sampleNotes: Record<string, { title: string; updated: string }[]> = {
+  'javascript-typescript': [
+    { title: 'Array methods cheatsheet', updated: '2024-11-10' },
+    { title: 'TypeScript utility types', updated: '2024-11-08' },
+    { title: 'Async/await patterns', updated: '2024-10-30' },
+  ],
+  'rust': [
+    { title: 'Ownership and borrowing rules', updated: '2024-11-14' },
+    { title: 'Error handling with Result and Option', updated: '2024-11-02' },
+  ],
+  'go': [
+    { title: 'Goroutines and channels', updated: '2024-10-22' },
+    { title: 'Error handling patterns in Go', updated: '2024-10-18' },
+  ],
+  'frontend': [
+    { title: 'CSS Grid cheatsheet', updated: '2024-11-05' },
+    { title: 'Astro component patterns', updated: '2024-11-01' },
+  ],
+  'productivity': [
+    { title: 'Time blocking system', updated: '2024-10-15' },
+    { title: 'Weekly review template', updated: '2024-10-08' },
+  ],
+  'dev-tools': [
+    { title: 'Vim motions reference', updated: '2024-09-28' },
+    { title: 'Git aliases I use daily', updated: '2024-09-20' },
+  ],
+};
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+---
+
+<BaseLayout title="Notes Catalog — Digital Garden of Andrew Weisbeck">
+  <div class="mb-10">
+    <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+      📝 Notes
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-3">Notes Catalog</h1>
+    <p class="text-moss-400 text-lg max-w-2xl">Accumulated knowledge, references, and quick-capture notes — organized by topic.</p>
+  </div>
+
+  <div class="space-y-4" x-data="{}">
+    {notesCategories.map(cat => (
+      <div class="bg-moss-900/40 border border-moss-800 rounded-xl overflow-hidden">
+        <!-- Category header -->
+        <div class="px-5 py-4 border-b border-moss-800 flex items-center justify-between">
+          <h2 class="font-serif text-lg font-semibold text-moss-100">{cat.name}</h2>
+          <span class="text-xs text-moss-600 bg-moss-800 px-2 py-0.5 rounded-full">
+            {cat.subcategories.length} subcategories
+          </span>
+        </div>
+
+        <!-- Subcategories -->
+        <div class="divide-y divide-moss-800/50">
+          {cat.subcategories.map(sub => {
+            const notes = sampleNotes[sub.slug] || [];
+            return (
+              <div
+                x-data="{ open: false }"
+                class="group"
+              >
+                <button
+                  @click="open = !open"
+                  class="w-full flex items-center justify-between px-5 py-3 hover:bg-moss-800/30 transition-colors text-left"
+                >
+                  <div class="flex items-center gap-3">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-3.5 h-3.5 text-moss-600 transition-transform duration-200"
+                      :class="open ? 'rotate-90' : ''"
+                      fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                    <span class="text-sm text-moss-300 group-hover:text-moss-100 transition-colors">{sub.name}</span>
+                  </div>
+                  <span class="text-xs text-moss-600">{notes.length} notes</span>
+                </button>
+
+                <!-- Notes list -->
+                <div x-show="open" x-transition class="border-t border-moss-800/50">
+                  {notes.length > 0 ? (
+                    <ul class="px-5 py-2 space-y-1">
+                      {notes.map(note => (
+                        <li class="flex items-center justify-between py-1.5">
+                          <a href="#" class="text-sm text-moss-400 hover:text-garden-400 transition-colors flex items-center gap-2">
+                            <span class="w-1 h-1 bg-moss-600 rounded-full shrink-0"></span>
+                            {note.title}
+                          </a>
+                          <time class="text-xs text-moss-700 shrink-0 ml-4">{formatDate(note.updated)}</time>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="px-5 py-3 text-sm text-moss-600 italic">No notes yet in this category.</p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

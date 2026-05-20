@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Support — Digital Garden of Andrew Weisbeck">
+  <div class="mb-10">
+    <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+      💚 Support
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-3">Support the Garden</h1>
+    <p class="text-moss-400 text-lg max-w-2xl">If this content has helped you, consider supporting the work. Every contribution helps keep the garden growing.</p>
+  </div>
+
+  <!-- Platform Support -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-6">
+      <span class="text-garden-500">☕</span> Support Platforms
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {[
+        {
+          name: 'Buy Me a Coffee',
+          url: 'https://buymeacoffee.com/geauxweisbeck4',
+          icon: '☕',
+          color: 'from-yellow-900/40 to-yellow-800/20 border-yellow-800 hover:border-yellow-600',
+          textColor: 'text-yellow-400',
+          description: 'Buy me a coffee to fuel late-night coding sessions.',
+        },
+        {
+          name: 'Ko-fi',
+          url: 'https://ko-fi.com/geauxweisbeck4',
+          icon: '🍵',
+          color: 'from-blue-900/40 to-blue-800/20 border-blue-800 hover:border-blue-600',
+          textColor: 'text-blue-400',
+          description: 'Support with a one-time or monthly contribution on Ko-fi.',
+        },
+        {
+          name: 'Patreon',
+          url: 'https://patreon.com/geauxweisbeck4',
+          icon: '🎨',
+          color: 'from-orange-900/40 to-orange-800/20 border-orange-800 hover:border-orange-600',
+          textColor: 'text-orange-400',
+          description: 'Become a patron for exclusive content and early access.',
+        },
+        {
+          name: 'Open Collective',
+          url: 'https://opencollective.com/geauxweisbeck4',
+          icon: '🌐',
+          color: 'from-green-900/40 to-green-800/20 border-green-800 hover:border-green-600',
+          textColor: 'text-green-400',
+          description: 'Support open source projects and transparent funding.',
+        },
+      ].map(platform => (
+        <a
+          href={platform.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={`group bg-gradient-to-br ${platform.color} border rounded-xl p-6 transition-all duration-200 flex flex-col`}
+        >
+          <div class="text-4xl mb-3">{platform.icon}</div>
+          <h3 class={`font-bold ${platform.textColor} mb-2 text-lg`}>{platform.name}</h3>
+          <p class="text-moss-400 text-sm leading-relaxed flex-1">{platform.description}</p>
+          <span class={`${platform.textColor} text-sm font-medium mt-4 group-hover:underline`}>Support here →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Direct Donations -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-6">
+      <span class="text-garden-500">💳</span> Direct Donations
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      {[
+        {
+          name: 'CashApp',
+          handle: '$GeauxWeisbeck4',
+          icon: '💵',
+          description: 'Send a tip directly via CashApp.',
+          color: 'border-emerald-800 hover:border-emerald-600',
+          iconColor: 'text-emerald-400',
+        },
+        {
+          name: 'Venmo',
+          handle: '@GeauxWeisbeck4',
+          icon: '🔵',
+          description: 'Send a payment via Venmo.',
+          color: 'border-blue-800 hover:border-blue-600',
+          iconColor: 'text-blue-400',
+        },
+        {
+          name: 'Stripe',
+          handle: 'Secure card payment',
+          icon: '💳',
+          description: 'One-time or recurring donation via Stripe.',
+          color: 'border-purple-800 hover:border-purple-600',
+          iconColor: 'text-purple-400',
+        },
+      ].map(method => (
+        <div class={`bg-moss-900/40 border ${method.color} rounded-xl p-6 transition-all`}>
+          <div class="text-3xl mb-3">{method.icon}</div>
+          <h3 class="font-bold text-moss-100 mb-1">{method.name}</h3>
+          <p class={`font-mono text-sm mb-3 ${method.iconColor}`}>{method.handle}</p>
+          <p class="text-moss-500 text-sm">{method.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Wishlist -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-6">
+      <span class="text-garden-500">🎁</span> Wishlist
+    </h2>
+    <p class="text-moss-400 mb-6 text-sm">Things that would help improve the quality of content and tools I build:</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {[
+        { item: 'Standing Desk Converter', reason: 'For healthier long coding sessions', priority: 'High' },
+        { item: 'Mechanical Keyboard Upgrade', reason: 'Better typing experience for writing', priority: 'Medium' },
+        { item: 'Upgraded Microphone', reason: 'For better quality video tutorials', priority: 'Medium' },
+        { item: 'Additional Monitor', reason: 'More screen space for development', priority: 'Low' },
+        { item: 'Domain Names for Projects', reason: 'Launch new side projects', priority: 'High' },
+        { item: 'Cloud Credits (AWS/GCP)', reason: 'Experiment with infrastructure', priority: 'Medium' },
+      ].map(wish => (
+        <div class="bg-moss-900/40 border border-moss-800 rounded-xl p-4 flex items-start gap-3">
+          <div class="text-xl shrink-0">🎁</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="font-semibold text-moss-200 text-sm">{wish.item}</h3>
+              <span class={`text-xs px-2 py-0.5 rounded-full shrink-0 ${
+                wish.priority === 'High' ? 'bg-red-900/40 text-red-400 border border-red-800' :
+                wish.priority === 'Medium' ? 'bg-yellow-900/40 text-yellow-400 border border-yellow-800' :
+                'bg-moss-800 text-moss-500 border border-moss-700'
+              }`}>{wish.priority}</span>
+            </div>
+            <p class="text-moss-500 text-xs">{wish.reason}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="mb-14">
+    <h2 class="font-serif text-2xl font-bold text-moss-100 mb-2">
+      <span class="text-garden-500">✉️</span> Get in Touch
+    </h2>
+    <p class="text-moss-400 mb-6 text-sm">Have a question, collaboration idea, or just want to say hello?</p>
+
+    <form
+      x-data="{ name: '', email: '', subject: '', message: '', submitted: false, loading: false }"
+      @submit.prevent="
+        if (!name || !email || !message) return;
+        loading = true;
+        setTimeout(() => { submitted = true; loading = false; }, 1000);
+      "
+      class="bg-moss-900/40 border border-moss-800 rounded-xl p-6 sm:p-8 max-w-2xl"
+    >
+      <template x-if="!submitted">
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-medium text-moss-300 mb-2">Name</label>
+              <input
+                x-model="name"
+                type="text"
+                placeholder="Your name"
+                required
+                class="w-full px-4 py-3 bg-moss-900 border border-moss-700 rounded-xl text-moss-100 placeholder-moss-600 focus:outline-none focus:border-garden-500 focus:ring-1 focus:ring-garden-500/30 transition-colors text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-moss-300 mb-2">Email</label>
+              <input
+                x-model="email"
+                type="email"
+                placeholder="your@email.com"
+                required
+                class="w-full px-4 py-3 bg-moss-900 border border-moss-700 rounded-xl text-moss-100 placeholder-moss-600 focus:outline-none focus:border-garden-500 focus:ring-1 focus:ring-garden-500/30 transition-colors text-sm"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-moss-300 mb-2">Subject</label>
+            <input
+              x-model="subject"
+              type="text"
+              placeholder="What's this about?"
+              class="w-full px-4 py-3 bg-moss-900 border border-moss-700 rounded-xl text-moss-100 placeholder-moss-600 focus:outline-none focus:border-garden-500 focus:ring-1 focus:ring-garden-500/30 transition-colors text-sm"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-moss-300 mb-2">Message</label>
+            <textarea
+              x-model="message"
+              rows="5"
+              placeholder="Your message..."
+              required
+              class="w-full px-4 py-3 bg-moss-900 border border-moss-700 rounded-xl text-moss-100 placeholder-moss-600 focus:outline-none focus:border-garden-500 focus:ring-1 focus:ring-garden-500/30 transition-colors text-sm resize-none"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            :disabled="loading"
+            class="px-8 py-3 bg-garden-600 hover:bg-garden-500 disabled:bg-garden-800 text-white font-semibold rounded-xl transition-colors text-sm"
+          >
+            <span x-show="!loading">Send Message</span>
+            <span x-show="loading" class="flex items-center gap-2">
+              <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              Sending...
+            </span>
+          </button>
+        </div>
+      </template>
+      <template x-if="submitted">
+        <div class="text-center py-8">
+          <div class="text-5xl mb-4">✅</div>
+          <h3 class="font-serif text-xl font-bold text-moss-100 mb-2">Message sent!</h3>
+          <p class="text-moss-400">Thanks for reaching out. I'll get back to you soon.</p>
+        </div>
+      </template>
+    </form>
+  </section>
+</BaseLayout>

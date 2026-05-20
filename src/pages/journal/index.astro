@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { journalEntries } from '../../data/content';
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout title="Journal — Digital Garden of Andrew Weisbeck">
+  <div class="mb-10">
+    <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+      📓 Journal
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-3">Journal</h1>
+    <p class="text-moss-400 text-lg max-w-2xl">Personal reflections, learning logs, and dispatches from the process of building and creating.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {journalEntries.map(entry => (
+      <article class="group bg-moss-900/40 border border-moss-800 hover:border-garden-700 rounded-xl p-6 transition-all duration-200 flex flex-col">
+        <time class="text-moss-600 text-xs mb-3 block">{formatDate(entry.date)}</time>
+        <h2 class="font-serif text-lg font-semibold text-moss-100 group-hover:text-garden-300 transition-colors mb-3 leading-snug flex-1">
+          <a href={`/journal/${entry.slug}`}>{entry.title}</a>
+        </h2>
+        <p class="text-moss-500 text-sm leading-relaxed mb-4">
+          {entry.excerpt.slice(0, 250)}{entry.excerpt.length > 250 ? '...' : ''}
+        </p>
+        <a
+          href={`/journal/${entry.slug}`}
+          class="text-garden-400 hover:text-garden-300 text-sm font-medium transition-colors mt-auto"
+        >
+          Read entry →
+        </a>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const resources = [
+  {
+    category: 'Learning Platforms',
+    items: [
+      { name: 'The Odin Project', url: 'https://theodinproject.com', description: 'Free full-stack curriculum' },
+      { name: 'Exercism', url: 'https://exercism.org', description: 'Code practice with mentorship' },
+      { name: 'Frontend Masters', url: 'https://frontendmasters.com', description: 'Expert-led video courses' },
+    ],
+  },
+  {
+    category: 'Development Tools',
+    items: [
+      { name: 'Astro', url: 'https://astro.build', description: 'The web framework for content-driven websites' },
+      { name: 'Netlify', url: 'https://netlify.com', description: 'Deploy and host with ease' },
+      { name: 'Supabase', url: 'https://supabase.com', description: 'Open source Firebase alternative' },
+    ],
+  },
+  {
+    category: 'Design Resources',
+    items: [
+      { name: 'Tailwind UI', url: 'https://tailwindui.com', description: 'Premium Tailwind components' },
+      { name: 'Heroicons', url: 'https://heroicons.com', description: 'Beautiful SVG icons' },
+      { name: 'Radix UI', url: 'https://radix-ui.com', description: 'Accessible component primitives' },
+    ],
+  },
+  {
+    category: 'Reading',
+    items: [
+      { name: 'The Pragmatic Programmer', url: '#', description: 'Andrew Hunt & David Thomas' },
+      { name: 'A Philosophy of Software Design', url: '#', description: 'John Ousterhout' },
+      { name: 'Shape Up', url: 'https://basecamp.com/shapeup', description: 'Basecamp\'s product methodology — free online' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Resources — Digital Garden of Andrew Weisbeck">
+  <div class="mb-10">
+    <div class="inline-flex items-center gap-2 bg-garden-900/60 border border-garden-800 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-5">
+      🔗 Resources
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-3">Resources</h1>
+    <p class="text-moss-400 text-lg max-w-2xl">Tools, links, and materials I recommend for developers and entrepreneurs.</p>
+  </div>
+
+  <div class="space-y-10">
+    {resources.map(section => (
+      <section>
+        <h2 class="font-serif text-xl font-bold text-moss-100 mb-4 flex items-center gap-2">
+          <span class="w-8 h-px bg-garden-700"></span>
+          {section.category}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {section.items.map(item => (
+            <a
+              href={item.url}
+              target={item.url.startsWith('http') ? '_blank' : undefined}
+              rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="group bg-moss-900/40 border border-moss-800 hover:border-garden-700 rounded-xl p-4 transition-all duration-200"
+            >
+              <h3 class="font-semibold text-moss-100 group-hover:text-garden-300 transition-colors mb-1 text-sm">{item.name}</h3>
+              <p class="text-moss-500 text-xs leading-relaxed">{item.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

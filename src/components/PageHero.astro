@@ -1,0 +1,21 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+const { title = '', subtitle = '' } = Astro.props;
+---
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-moss-900 via-garden-950/30 to-moss-900 border border-moss-800 p-8 sm:p-12 mb-12">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-4 right-8 text-8xl">🌿</div>
+    <div class="absolute bottom-4 left-8 text-6xl">🌱</div>
+  </div>
+
+  <div class="relative z-10">
+    <slot name="badge" />
+    {title && <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-moss-50 leading-tight mb-4">{title}</h1>}
+    {subtitle && <p class="text-moss-300 text-lg sm:text-xl max-w-2xl leading-relaxed">{subtitle}</p>}
+    <slot />
+  </div>
+</div>

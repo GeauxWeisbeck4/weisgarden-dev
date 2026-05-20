@@ -1,0 +1,59 @@
+---
+// Newsletter signup component
+---
+<section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-garden-950 to-moss-900 border border-garden-800 p-8 sm:p-10 my-16">
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute top-2 right-4 text-9xl">✉️</div>
+  </div>
+  <div class="relative z-10 max-w-2xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 bg-garden-900/50 border border-garden-700 rounded-full px-4 py-1.5 text-garden-400 text-sm font-medium mb-4">
+      <span>📬</span> Newsletter
+    </div>
+    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss-50 mb-3">Stay in the loop</h2>
+    <p class="text-moss-400 mb-8 leading-relaxed">Get notified when new posts, notes, and ideas bloom in the garden. No spam — just genuine content.</p>
+    <form
+      x-data="{ email: '', submitted: false, loading: false }"
+      @submit.prevent="
+        if (!email) return;
+        loading = true;
+        setTimeout(() => { submitted = true; loading = false; }, 800);
+      "
+      class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+    >
+      <template x-if="!submitted">
+        <div class="flex flex-col sm:flex-row gap-3 w-full">
+          <input
+            x-model="email"
+            type="email"
+            placeholder="your@email.com"
+            required
+            class="flex-1 px-4 py-3 rounded-xl bg-moss-900 border border-moss-700 text-moss-100 placeholder-moss-600 focus:outline-none focus:border-garden-500 focus:ring-1 focus:ring-garden-500/50 transition-colors text-sm"
+          />
+          <button
+            type="submit"
+            :disabled="loading"
+            class="px-6 py-3 bg-garden-600 hover:bg-garden-500 disabled:bg-garden-800 text-white font-semibold rounded-xl transition-colors text-sm shrink-0"
+          >
+            <span x-show="!loading">Subscribe</span>
+            <span x-show="loading" class="flex items-center gap-2">
+              <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              Sending...
+            </span>
+          </button>
+        </div>
+      </template>
+      <template x-if="submitted">
+        <div class="flex items-center justify-center gap-2 text-garden-400 font-medium py-3 w-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+          You're subscribed! Thanks for joining.
+        </div>
+      </template>
+    </form>
+    <p class="text-moss-600 text-xs mt-4">Unsubscribe at any time. No spam, ever.</p>
+  </div>
+</section>

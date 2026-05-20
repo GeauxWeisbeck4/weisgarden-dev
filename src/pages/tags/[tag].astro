@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogPosts, allTags } from '../../data/content';
+
+export function getStaticPaths() {
+  return allTags.map(tag => ({
+    params: { tag },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+const posts = blogPosts.filter(p => p.tags.includes(tag));
+
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout title={`#${tag} — Tags`}>
+  <div class="mb-10">
+    <a href="/tags" class="text-garden-400 hover:text-garden-300 text-sm font-medium transition-colors mb-4 block">← All Tags</a>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-moss-50 mb-3">
+      <span class="text-moss-500">#</span>{tag}
+    </h1>
+    <p class="text-moss-400">{posts.length} post{posts.length !== 1 ? 's' : ''} tagged with this topic.</p>
+  </div>
+
+  {posts.length > 0 ? (
+    <div class="space-y-4">
+      {posts.map(post => (
+        <article class="group bg-moss-900/40 border border-moss-800 hover:border-garden-700 rounded-xl p-5 transition-all">
+          <h2 class="font-serif text-lg font-semibold text-moss-100 group-hover:text-garden-300 transition-colors mb-2">
+            <a href={`/blog/${post.slug}`}>{post.title}</a>
+          </h2>
+          <p class="text-moss-500 text-sm mb-3">{post.excerpt.slice(0, 150)}...</p>
+          <div class="flex items-center justify-between">
+            <time class="text-moss-600 text-xs">{formatDate(post.date)}</time>
+            <a href={`/blog/${post.slug}`} class="text-garden-400 hover:text-garden-300 text-xs">Read →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <p class="text-moss-500 text-center py-16">No posts with this tag yet.</p>
+  )}
+</BaseLayout>
